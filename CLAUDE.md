@@ -80,6 +80,9 @@ longDescription: string      # optional, 2-3 sentences for /projects page
 stack: [string]
 githubUrl: string            # omit field entirely if none (do not set to "")
 liveUrl: string              # omit field entirely if none
+image: string                # optional, path under public/ — card image on home page
+imageAlt: string             # alt text for image
+progress: [{name, detail, status: done | next}]  # optional, shown instead of an image
 featured: boolean            # true = appears on home page
 status: shipped | in-progress | archived
 order: number                # sort order on /projects page

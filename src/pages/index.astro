@@ -32,7 +32,7 @@ function formatDate(date: Date): string {
       <p class="hero-role">
         <span id="typewriter" aria-live="polite">{SITE.role}</span><span class="cursor" aria-hidden="true">_</span>
       </p>
-      <p class="hero-tagline">I build APIs and distributed systems.<br />Learning in public. Based in UK.</p>
+      <p class="hero-tagline">I build distributed systems and event-driven services.<br />Based in London. Previously at Meta and Braze.</p>
       <div class="hero-links">
         <a href={SITE.github} target="_blank" rel="noopener noreferrer">
           <span class="sr-only">{SITE.name} on </span>GitHub
@@ -56,10 +56,10 @@ function formatDate(date: Date): string {
       <h2 id="about-heading" class="section-label">about/</h2>
       <hr class="section-divider" />
       <p class="about-text">
-        Backend developer focused on building reliable systems. I care about clean
-        APIs, observability, and keeping infrastructure simple. Currently building
-        open-source developer tools in Go. When I am not at the terminal I am
-        probably reading about distributed systems or exploring a new city.
+        I'm a software engineer at Trade Republic, working on event-driven
+        services in Kotlin, Kafka and Kubernetes. I care about clean APIs,
+        observability, and keeping infrastructure simple. Off the clock I rebuild
+        the things I depend on, from scratch, to find out why they work.
       </p>
       <div class="about-links">
         <a href="/projects" class="about-link">&rarr; /projects</a>
@@ -120,6 +120,20 @@ function formatDate(date: Date): string {
         <div class="project-list">
           {featuredProjects.map((project) => (
             <div class="card project-card">
+              {project.data.image && (
+                <img class="project-media" src={project.data.image} alt={project.data.imageAlt} loading="lazy" />
+              )}
+              {project.data.progress && (
+                <ul class="project-media progress">
+                  {project.data.progress.map((step) => (
+                    <li class:list={['progress-step', step.status]}>
+                      <span class="progress-name">{step.name}</span>
+                      <span class="progress-detail">{step.detail}</span>
+                      <span>{step.status}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <h3 class="project-name">{project.data.name}</h3>
               <p class="project-description">{project.data.description}</p>
               <div class="project-footer">
@@ -182,7 +196,7 @@ function formatDate(date: Date): string {
   const terms = [
     role,
     'Distributed Systems',
-    'Go · Python · Rust',
+    'Kotlin · Kafka · Rust',
     'Kubernetes · Terraform',
     'Observability',
     'Infrastructure',
@@ -295,7 +309,7 @@ function formatDate(date: Date): string {
     font-size: 16px;
     color: var(--text-secondary);
     line-height: 1.6;
-    max-width: 400px;
+    max-width: 520px;
   }
 
   .hero-links {
@@ -438,9 +452,70 @@ function formatDate(date: Date): string {
 
   /* --- Projects --- */
   .project-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    overflow: hidden;
+  }
+
+  /* the first project leads at full width */
+  .project-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* bleeds to the card's edges, over its 20px padding */
+  .project-media {
+    display: block;
+    width: calc(100% + 40px);
+    height: 190px;
+    margin: -20px -20px 18px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-card:first-child img.project-media {
+    height: auto;
+  }
+
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    list-style: none;
+    background: var(--bg);
+  }
+
+  .progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .progress-step.done {
+    border: 1px solid var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .progress-name {
+    width: 66px;
+  }
+
+  .progress-detail {
+    flex: 1;
   }
 
   .project-name {
@@ -455,6 +530,7 @@ function formatDate(date: Date): string {
     color: var(--text-secondary);
     line-height: 1.5;
     margin-bottom: 12px;
+    flex: 1;
   }
 
   .project-footer {
@@ -466,7 +542,7 @@ function formatDate(date: Date): string {
   .project-stack {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 
   .project-link {
@@ -531,6 +607,10 @@ function formatDate(date: Date): string {
 
     .hero-role {
       font-size: 18px;
+    }
+
+    .project-list {
+      grid-template-columns: 1fr;
     }
 
     .project-footer {

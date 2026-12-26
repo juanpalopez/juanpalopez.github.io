@@ -4,6 +4,7 @@ description: A CLI tool built in Rust that maps to the CoinGecko API, supporting
 stack: [Rust, Cargo, CoinGecko API]
 githubUrl: https://github.com/juanpalopez/coingecko-cli
 
-featured: true
+featured: false
+order: 4
 status: in-progress
 ---

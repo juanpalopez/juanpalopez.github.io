@@ -4,6 +4,7 @@ description: An exploratory C++ project for learning the standard library, templ
 stack: [C++, CMake, std::chrono, Templates, Concurrency]
 githubUrl: https://github.com/juanpalopez/job-scheduler-cpp
 
-featured: true
+featured: false
+order: 5
 status: shipped
 ---
