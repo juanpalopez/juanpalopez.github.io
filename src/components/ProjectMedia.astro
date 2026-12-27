@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Load right away: for an image near the top of the page. */
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { image, imageAlt, progress } = project.data;
+---
+
+{image ? (
+  <img class="project-media" src={image} alt={imageAlt} loading={eager ? 'eager' : 'lazy'} />
+) : progress && (
+  <ul class="project-media progress" role="list" aria-label={`${project.data.name} progress`}>
+    {progress.map((step) => (
+      <li class:list={['progress-step', step.status]}>
+        <span class="progress-name">{step.name}</span>
+        <span class="progress-detail">{step.detail}</span>
+        <span>{step.status}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .project-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--bg);
+  }
+
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    list-style: none;
+  }
+
+  .progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--text-secondary);
+  }
+
+  .progress-step.done {
+    border: 1px solid var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .progress-name {
+    width: 66px;
+  }
+
+  .progress-detail {
+    flex: 1;
+  }
+</style>

@@ -25,7 +25,6 @@ const links = [
               { active: currentPath.startsWith(link.href) && link.href !== '/' },
               { accent: link.isAccent },
             ]}
-            {...(link.href.startsWith('mailto:') ? {} : {})}
           >
             {link.label}
           </a>
@@ -41,7 +40,7 @@ const links = [
     top: 0;
     z-index: 100;
     height: var(--nav-height);
-    background: var(--surface);
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -54,14 +53,10 @@ const links = [
   }
 
   .nav-name {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--text-secondary);
-    transition: color var(--transition-fast);
-  }
-
-  .nav-name:hover {
-    color: var(--text-primary);
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .nav-links {
@@ -71,8 +66,9 @@ const links = [
   }
 
   .nav-link {
-    font-family: var(--font-mono);
-    font-size: 14px;
+    display: block;
+    padding: 12px 0;
+    font-size: 15px;
     color: var(--text-secondary);
     transition: color var(--transition-fast);
   }
@@ -83,6 +79,10 @@ const links = [
 
   .nav-link.active {
     color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   .nav-link.accent {
@@ -96,6 +96,21 @@ const links = [
   @media (max-width: 480px) {
     .nav-links {
       gap: 16px;
+    }
+
+    .nav-link,
+    .nav-name {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .nav-inner {
+      padding: 0 16px;
+    }
+
+    .nav-links {
+      gap: 12px;
     }
 
     .nav-link,

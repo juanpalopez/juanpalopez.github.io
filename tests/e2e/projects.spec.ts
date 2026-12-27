@@ -14,7 +14,7 @@ test.describe('Projects page', () => {
   });
 
   test('project cards have github links', async ({ page }) => {
-    const githubLinks = page.getByRole('link', { name: /github/ });
+    const githubLinks = page.getByRole('link', { name: / on GitHub/ });
     await expect(githubLinks.first()).toHaveAttribute('href', /github\.com/);
   });
 

@@ -13,13 +13,14 @@
   /* Colors */
   --bg: #0d0d0d;
   --surface: #141414;
-  --border: #222222;
+  --border: #2a2a2a;
   --text-primary: #f0f0f0;
-  --text-secondary: #888888;
-  --text-muted: #555555;
+  --text-secondary: #a8a8a8;
+  --text-muted: #8c8c8c;
   --accent: #4ade80;
   --accent-hover: #22c55e;
   --accent-dim: #4ade8020;
+  --accent-line: #4ade8066;
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -27,8 +28,8 @@
 
   /* Spacing */
   --content-width: 720px;
-  --section-gap: 100px;
-  --nav-height: 52px;
+  --section-gap: 96px;
+  --nav-height: 56px;
 
   /* Transitions */
   --transition-fast: 150ms ease;
@@ -56,6 +57,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   font-family: var(--font-sans);
   font-weight: 400;
   line-height: 1.6;
@@ -63,6 +67,10 @@ body {
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
 }
 
 /* --- Accessibility --- */
@@ -124,38 +132,114 @@ a {
   padding: 0 24px;
 }
 
-/* --- Section label (mono, accent, path-style) --- */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+/* --- Page and section headings (path-style, trailing slash in accent) --- */
+.page-title,
+.section-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.page-title {
+  font-size: 40px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 28px;
+}
+
+.slash {
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0;
+  font-weight: 400;
 }
 
-.section-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 12px 0 32px;
-}
-
-/* --- Section header with right-aligned link --- */
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.section-header .section-link {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.page {
+  padding-top: 72px;
+}
+
+/* --- Text link: the one link style outside navigation --- */
+.text-link {
+  font-size: 15px;
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* --- Tech stack --- */
+.stack {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-ligatures: none;
+  color: var(--text-muted);
+}
+
+/* --- Post rows (home page, writing index, end of a post) --- */
+.post-list {
+  list-style: none;
+}
+
+.post-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.post-date {
+  flex: 0 0 120px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.post-title {
+  font-size: 17px;
   transition: color var(--transition-fast);
 }
 
-.section-header .section-link:hover {
-  color: var(--accent-hover);
+.post-row:hover .post-title {
+  color: var(--accent);
+}
+
+.empty-state {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 48px;
+  }
+
+  .page-title {
+    font-size: 34px;
+    margin-bottom: 32px;
+  }
+
+  .post-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .post-date {
+    flex-basis: auto;
+  }
 }
 
 /* --- Card --- */
@@ -166,30 +250,10 @@ a {
   padding: 20px;
 }
 
-/* --- Scroll-fade entrance --- */
-.fade-in {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* --- Prose styles (for writing posts) --- */
 .prose {
-  line-height: 1.8;
-  font-size: 16px;
+  line-height: 1.75;
+  font-size: 17px;
   color: var(--text-primary);
 }
 
@@ -240,9 +304,9 @@ a {
 }
 
 .prose pre {
-  background: var(--surface);
+  background: var(--surface) !important; /* beats the inline Shiki theme color */
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 16px;
   overflow-x: auto;
   font-family: var(--font-mono);
