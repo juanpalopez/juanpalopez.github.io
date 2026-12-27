@@ -14,12 +14,12 @@ test.describe('Writing list', () => {
 
 test.describe('Writing post', () => {
   test('renders an individual post', async ({ page }) => {
-    await page.goto('/writing/kingdom-of-the-fold-devlog');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('My tower defense game');
+    await page.goto('/writing/taking-the-road-out-of-tower-defense');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Taking the road out of tower defense');
   });
 
   test('post page has author card', async ({ page }) => {
-    await page.goto('/writing/kingdom-of-the-fold-devlog');
+    await page.goto('/writing/taking-the-road-out-of-tower-defense');
     await expect(page.locator('.author-card')).toBeVisible();
   });
 });

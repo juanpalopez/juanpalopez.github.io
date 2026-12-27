@@ -1,5 +1,5 @@
 ---
-title: My tower defense game felt too passive, so I'm experimenting
+title: Taking the road out of tower defense
 date: 2026-12-27
 tags:
   - gamedev

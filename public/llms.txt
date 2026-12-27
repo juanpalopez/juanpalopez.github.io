@@ -10,7 +10,7 @@
 
 ## Writing
 
-- [My tower defense game felt too passive, so I'm experimenting](https://juanpalopez.github.io/writing/kingdom-of-the-fold-devlog/): Devlog on Kingdom of the Fold: testing real-time strategy and survival mechanics in a grey box, and a step-by-step AI workflow for 3D character models. Tags: gamedev, godot, ai, kingdom-of-the-fold.
+- [Taking the road out of tower defense](https://juanpalopez.github.io/writing/taking-the-road-out-of-tower-defense/): Devlog on Kingdom of the Fold: testing real-time strategy and survival mechanics in a grey box, and a step-by-step AI workflow for 3D character models. Tags: gamedev, godot, ai, kingdom-of-the-fold.
 
 ## Projects
 
