@@ -56,4 +56,6 @@ I've since turned the process into skills that agents can run and test. They gen
 
 ## What's next
 
-More time in the grey boxes. The open valley only gets its paper art if I like how it plays. If you want to try the current alpha, the builds are on the [releases page](https://github.com/juanpalopez/psychic-bassoon/releases).
+The part I'm proudest of is that there's a full game you can play. I shared it with a friend, and he liked it.
+
+Next is more time in the grey boxes. The open valley only gets its paper art if I like how it plays, and I'm looking forward to sharing the new version with more friends. Until then, you can try the current alpha from the [releases page](https://github.com/juanpalopez/psychic-bassoon/releases).
