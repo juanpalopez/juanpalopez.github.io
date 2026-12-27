@@ -27,8 +27,6 @@ The experiment is an open valley with a castle in the middle. There is no road. 
 
 The land and the buildings are plain blocks, because I don't want to make art for mechanics I might throw away. It sits next to the current game in the same project, so if it doesn't work out I can delete it.
 
-![The grey box: a plain block castle ringed by towers while goblins and orcs close in from both sides](/writing/fold-grey-box.jpg)
-
 The first version still had fixed building sites, and time stopped while you chose what to build. After playing it I dropped both. Now you can build anywhere on open ground, and the clock keeps running while you do it.
 
 It's still an experiment, and these are the things I'm working on:
