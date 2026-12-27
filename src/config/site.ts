@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Juan Pablo Lopez',
-  role: 'Software Engineer',
+  role: 'Senior Software Engineer',
   email: 'juanpablolopez@outlook.com',
   github: 'https://github.com/juanpalopez',
   linkedin: 'https://linkedin.com/in/juanlopezguzman',

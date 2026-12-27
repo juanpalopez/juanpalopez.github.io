@@ -20,6 +20,11 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     githubUrl: z.string().url().optional(),
     liveUrl: z.string().url().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().default(''),
+    progress: z
+      .array(z.object({ name: z.string(), detail: z.string(), status: z.enum(['done', 'next']) }))
+      .optional(),
     featured: z.boolean().default(false),
     status: z.enum(['shipped', 'in-progress', 'archived']).default('shipped'),
     order: z.number().default(0),

@@ -1,6 +1,6 @@
 # Juan Pablo Lopez
 
-> Software engineer focused on building reliable systems. I care about clean APIs, observability, and keeping infrastructure simple. Currently building open-source developer tools in Rust. Based in UK.
+> Senior software engineer working on distributed systems and event-driven services in Kotlin, Kafka and Kubernetes. Currently at Trade Republic, previously at Meta and Braze. Based in London.
 
 ## Pages
 
@@ -14,12 +14,15 @@
 
 ## Projects
 
+- [neonhive](https://github.com/juanpalopez/neonhive): Terminal UI in Rust that shows Claude Code and Codex CLI sessions as a live graph of agents and subagents, with replay and cost estimates. Status: in progress.
+- [Kingdom of the Fold](https://github.com/juanpalopez/psychic-bassoon): Tower-defense game about a folded-paper kingdom, made with Godot 4 and Blender. Status: alpha.
+- [Stratum](https://github.com/juanpalopez/stratum): Layer-1 blockchain from scratch in Rust. Hashing, keys, signatures, transactions and Merkle trees are done; state, gossip, consensus and the VM come next. Status: in progress.
 - [job-scheduler-cpp](https://github.com/juanpalopez/job-scheduler-cpp): Type-safe job scheduler in C++ that queues and runs jobs at specified delays. Uses modern C++ idioms — templates, std::chrono, and concurrency primitives. Status: shipped.
 - [coingecko-cli](https://github.com/juanpalopez/coingecko-cli): CLI tool in Rust that wraps the CoinGecko free-tier API. Supports ping, simple, and asset-platforms commands with rate limiting (10–30 calls/min). Status: in progress.
 
 ## Currently building
 
-- rust-backtesting-engine — a backtesting engine written in Rust. Status: in progress.
+- neonhive: a terminal UI that shows AI coding agents and their subagents as a live graph. Status: in progress.
 
 ## Contact
 
