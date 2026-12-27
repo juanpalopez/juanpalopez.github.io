@@ -13,7 +13,7 @@ I love tower defense games. Waves of foes keep coming, and you survive by buildi
 
 It's called [Kingdom of the Fold](https://github.com/juanpalopez/psychic-bassoon), and it's about a folded-paper kingdom under attack from corrupted ink. The first prototype had rogue robots on a conveyor belt. Since then it has changed its name, its look and its engine, moving from Three.js to Godot six days in. It's now in alpha, with builds for Linux, Windows and macOS.
 
-![A crowd of paper goblins marching down a road towards a knight in blue](/writing/fold-goblin-road.jpg)
+![Kingdom of the Fold title art: a paper knight, guards and towers fight goblins, orcs and moths on a stone road by a river](/writing/fold-title-art.jpg)
 
 ## The problem with a good defense
 
@@ -26,6 +26,8 @@ My game had the same problem. It has a fixed road and fixed spots for towers, an
 The experiment is an open valley with a castle in the middle. There is no road. Foes come at night, and you put up walls, houses and towers to hold them off while you steer a knight around the map.
 
 The land and the buildings are plain blocks, because I don't want to make art for mechanics I might throw away. It sits next to the current game in the same project, so if it doesn't work out I can delete it.
+
+![The grey box: a plain block castle ringed by towers while goblins and orcs close in from both sides](/writing/fold-grey-box.jpg)
 
 The first version still had fixed building sites, and time stopped while you chose what to build. After playing it I dropped both. Now you can build anywhere on open ground, and the clock keeps running while you do it.
 
