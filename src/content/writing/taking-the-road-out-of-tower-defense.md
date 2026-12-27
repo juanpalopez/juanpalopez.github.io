@@ -13,7 +13,7 @@ I love tower defense games. Waves of foes keep coming, and you survive by buildi
 
 It's called [Kingdom of the Fold](https://github.com/juanpalopez/psychic-bassoon), and it's about a folded-paper kingdom under attack from corrupted ink. The first prototype had rogue robots on a conveyor belt. Since then it has changed its name, its look and its engine, moving from Three.js to Godot six days in. It's now in alpha, with builds for Linux, Windows and macOS.
 
-![A crowd of paper goblins marching down a road towards a knight in blue](/writing/fold-goblin-road.jpg)
+![Kingdom of the Fold title art: a paper knight, guards and towers fight goblins, orcs and moths on a stone road by a river](/writing/fold-title-art.jpg)
 
 ## The problem with a good defense
 
