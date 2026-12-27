@@ -6,11 +6,11 @@
 
 - [Home](https://juanpalopez.github.io/): Hero, about, featured projects, and latest writing posts.
 - [Projects](https://juanpalopez.github.io/projects/): All projects with descriptions, tech stack, and links.
-- [Writing](https://juanpalopez.github.io/writing/): Devlog posts on backend engineering, tooling, and systems.
+- [Writing](https://juanpalopez.github.io/writing/): Devlog posts on the things I build.
 
 ## Writing
 
-- [Setting up a Go project from scratch, the way I like it](https://juanpalopez.github.io/writing/setting-up-a-go-project-from-scratch-the-way-i-like-it/): Directory structure, Makefile, linter configuration, and Docker setup for Go projects. Tags: go, tooling, taskqueue.
+- [My tower defense game felt too passive, so I'm experimenting](https://juanpalopez.github.io/writing/kingdom-of-the-fold-devlog/): Devlog on Kingdom of the Fold: testing real-time strategy and survival mechanics in a grey box, and a step-by-step AI workflow for 3D character models. Tags: gamedev, godot, ai, kingdom-of-the-fold.
 
 ## Projects
 
