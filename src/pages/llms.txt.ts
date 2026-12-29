@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site?.toString().replace(/\/$/, '') ?? '';
+  if (!site) throw new Error('llms.txt requires `site` to be set in astro.config.mjs');
+  const base = site.toString().replace(/\/$/, '');
 
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
