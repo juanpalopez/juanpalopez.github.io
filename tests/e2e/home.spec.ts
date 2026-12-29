@@ -23,7 +23,19 @@ test.describe('Home page', () => {
 
   test('renders projects section with entries', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'projects/' })).toBeVisible();
-    await expect(page.locator('.project-card')).toHaveCount(2);
+    await expect(page.locator('.project-card').first()).toBeVisible();
+  });
+
+  test('featured projects show an image or progress', async ({ page }) => {
+    const cards = page.locator('.project-card');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first().getByRole('heading', { name: 'neonhive' })).toBeVisible();
+    await expect(cards.locator('.project-media')).toHaveCount(3);
+    for (const image of await page.locator('img.project-media').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('complete', true);
+      expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
   });
 
   test('renders writing section', async ({ page }) => {

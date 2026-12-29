@@ -27,7 +27,8 @@ const { title, description = `${SITE.name} — ${SITE.role}. Building in public.
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
   </head>
   <body>
@@ -41,26 +42,5 @@ const { title, description = `${SITE.name} — ${SITE.role}. Building in public.
       <slot />
     </main>
     <Footer />
-
-    <script>
-      // Scroll-fade entrance animation via IntersectionObserver
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1 }
-        );
-
-        document.querySelectorAll('.fade-in').forEach((el) => {
-          observer.observe(el);
-        });
-      }
-    </script>
   </body>
 </html>
