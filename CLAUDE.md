@@ -27,7 +27,7 @@ pnpm test:ui      # Playwright UI mode
 src/
   components/     # Nav.astro, Footer.astro, ProjectMedia.astro (project image or progress list)
   config/
-    site.ts       # SITE constants — email, github, linkedin (single source of truth)
+    site.ts       # SITE constants — email, github, linkedin, youtube (single source of truth)
     format.ts     # date formatting
   content/
     writing/      # devlog posts (.md) — schema: title, date, tags[], draft

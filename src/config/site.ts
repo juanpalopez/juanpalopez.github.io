@@ -6,5 +6,6 @@ export const SITE = {
   email: 'juanpablolopez@outlook.com',
   github: 'https://github.com/juanpalopez',
   linkedin: 'https://linkedin.com/in/juanlopezguzman',
+  youtube: 'https://www.youtube.com/@juanpalop_tech',
   gtmId: 'GTM-TZXSGPWG',
 };

@@ -18,6 +18,7 @@ test.describe('Home page', () => {
     const hero = page.locator('.hero-links');
     await expect(hero.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', SITE.github);
     await expect(hero.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', SITE.linkedin);
+    await expect(hero.getByRole('link', { name: /YouTube/ })).toHaveAttribute('href', SITE.youtube);
     await expect(hero.getByRole('link', { name: /Email/ })).toHaveAttribute('href', `mailto:${SITE.email}`);
   });
 
@@ -28,9 +29,9 @@ test.describe('Home page', () => {
 
   test('featured projects show an image or progress', async ({ page }) => {
     const cards = page.locator('.project-card');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(6);
     await expect(cards.first().getByRole('heading', { name: 'neonhive' })).toBeVisible();
-    await expect(cards.locator('.project-media')).toHaveCount(3);
+    await expect(cards.locator('.project-media')).toHaveCount(6);
     for (const image of await page.locator('img.project-media').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveJSProperty('complete', true);

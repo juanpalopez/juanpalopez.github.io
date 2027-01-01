@@ -19,7 +19,7 @@ Stack: Astro 6 (vanilla, no UI framework), plain CSS custom properties, pnpm, Pl
 src/
   components/       # Nav.astro, Footer.astro
   config/
-    site.ts         # contact info constants (email, github, linkedin)
+    site.ts         # contact info constants (email, github, linkedin, youtube)
   content/
     writing/        # devlog posts (.md)
     projects/       # project entries (.md)

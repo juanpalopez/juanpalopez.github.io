@@ -41,6 +41,9 @@ const now = (await getCollection('now'))[0]?.data;
       <a href={SITE.linkedin} class="button" target="_blank" rel="noopener noreferrer">
         <span class="sr-only">{SITE.name} on </span>LinkedIn
       </a>
+      <a href={SITE.youtube} class="button" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">{SITE.name} on </span>YouTube
+      </a>
     </div>
   </section>
 
@@ -256,6 +259,11 @@ const now = (await getCollection('now'))[0]?.data;
 
   /* the first project leads at full width */
   .project-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* with an even count, the last card would sit beside a gap */
+  .project-card:last-child:nth-child(even) {
     grid-column: 1 / -1;
   }
 
