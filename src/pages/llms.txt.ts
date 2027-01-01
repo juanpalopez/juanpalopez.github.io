@@ -56,6 +56,7 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`- Email: ${SITE.email}`);
   lines.push(`- GitHub: ${SITE.github}`);
   lines.push(`- LinkedIn: ${SITE.linkedin}`);
+  lines.push(`- YouTube: ${SITE.youtube}`);
 
   return new Response(lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

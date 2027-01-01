@@ -7,5 +7,5 @@ image: /projects/kingdom-of-the-fold.jpg
 imageAlt: A knight fights goblins on a wooden bridge
 featured: true
 status: in-progress
-order: 2
+order: 5
 ---

@@ -5,6 +5,6 @@ stack: [Rust, Cargo, CoinGecko API]
 githubUrl: https://github.com/juanpalopez/coingecko-cli
 
 featured: false
-order: 4
+order: 7
 status: in-progress
 ---

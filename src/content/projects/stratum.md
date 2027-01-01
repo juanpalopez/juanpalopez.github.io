@@ -11,5 +11,5 @@ progress:
   - { name: vm, detail: bytecode, status: next }
 featured: true
 status: in-progress
-order: 3
+order: 6
 ---
